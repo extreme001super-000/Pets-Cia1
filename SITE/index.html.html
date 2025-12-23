@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets & Cia | Centro de Estética Animal 5 Estrelas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #001f54;
+            --secondary: #ffcc00;
+            --accent: #003566;
+            --bg-dark: #000814;
+            --text-light: #f8f9fa;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Configurações Globais */
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background: var(--bg-dark); 
+            color: var(--text-light); 
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Suporte Mobile e Scroll */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
+
+        /* Decoração de Fundo Animada */
+        .aura {
+            position: fixed; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0, 31, 84, 0.2) 0%, transparent 70%);
+            border-radius: 50%; z-index: -1; filter: blur(80px);
+            animation: move 20s infinite alternate;
+        }
+        @keyframes move { from { transform: translate(-10%, -10%); } to { transform: translate(20%, 20%); } }
+
+        /* HEADER & NAV */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 15px 8%; display: flex; justify-content: space-between;
+            align-items: center; transition: var(--transition);
+            background: rgba(0, 8, 20, 0.85); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-text { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; 
+            color: var(--secondary); 
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { 
+            color: var(--text-light); text-decoration: none; 
+            font-weight: 600; font-size: 13px; text-transform: uppercase;
+            letter-spacing: 1.5px; transition: var(--transition);
+        }
+        nav a:hover { color: var(--secondary); text-shadow: 0 0 10px var(--secondary); }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 0 5%; 
+            background: linear-gradient(rgba(0,8,20,0.7), var(--bg-dark)), 
+                        url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1; margin-bottom: 20px; color: var(--text-light);
+        }
+
+        .hero-content span { color: var(--secondary); }
+        .hero-content p { font-size: clamp(1rem, 2vw, 1.3rem); opacity: 0.8; max-width: 700px; margin: 0 auto; line-height: 1.6; }
+
+        /* BANNER DINÂMICO */
+        .promo-banner { padding: 80px 8%; text-align: center; }
+        .promo-container {
+            width: 100%; height: 450px; border-radius: 40px; 
+            background: linear-gradient(45deg, var(--primary), #003566);
+            display: flex; align-items: center; justify-content: space-around;
+            padding: 40px; border: 2px solid var(--secondary);
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+        .promo-text { text-align: left; z-index: 2; flex: 1; padding: 0 40px; }
+        .promo-text h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 15px; }
+        .promo-text mark { background: var(--secondary); color: var(--primary); padding: 0 10px; border-radius: 5px; }
+        .promo-img-side { height: 110%; position: absolute; right: -50px; bottom: -20px; filter: drop-shadow(-20px 0 30px rgba(0,0,0,0.5)); }
+
+        /* GRID DE SERVIÇOS */
+        .section-title { text-align: center; padding: 100px 0 50px; font-family: 'Playfair Display', serif; font-size: 3rem; }
+        .section-title span { color: var(--secondary); }
+
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 8% 100px; }
+
+        .service-card {
+            background: var(--glass-bg); border: 1px solid rgba(255,255,255,0.05);
+            padding: 50px; border-radius: 30px; transition: var(--transition);
+            backdrop-filter: blur(10px); text-align: center;
+        }
+        .service-card:hover { transform: translateY(-15px); border-color: var(--secondary); background: rgba(255,255,255,0.08); }
+        .service-card i { color: var(--secondary); margin-bottom: 20px; transition: 0.5s; }
+        .service-card:hover i { transform: rotateY(360deg); }
+        .service-card h3 { font-size: 1.6rem; margin-bottom: 15px; }
+
+        /* SOBRE NÓS */
+        .about-section { padding: 100px 8%; display: flex; align-items: center; gap: 80px; background: rgba(255,255,255,0.02); }
+        .about-text { flex: 1; }
+        .about-text h2 { font-size: 3rem; margin-bottom: 30px; font-family: 'Playfair Display', serif; }
+        .about-text p { font-size: 1.1rem; line-height: 1.8; color: #bbb; margin-bottom: 20px; }
+
+        /* RODAPÉ E MAPA */
+        footer { padding: 80px 8% 40px; background: #000; border-top: 1px solid rgba(255,255,255,0.1); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; margin-bottom: 60px; }
+
+        .map-wrapper { border-radius: 30px; overflow: hidden; border: 1px solid var(--secondary); height: 350px; }
+
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25d366; color: white; padding: 18px 35px;
+            border-radius: 50px; text-decoration: none; font-weight: 800;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4); z-index: 999;
+            transition: var(--transition); display: flex; align-items: center; gap: 10px;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            nav ul { display: none; }
+            .promo-container { height: auto; flex-direction: column; text-align: center; padding: 40px 20px; }
+            .promo-text { text-align: center; padding: 0; }
+            .promo-img-side { position: relative; right: 0; height: 250px; margin-top: 20px; }
+            .about-section { flex-direction: column; text-align: center; }
+            .section-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aura"></div>
+
+    <header id="navbar">
+        <a href="#" class="logo-text">
+            <i data-lucide="paw-print"></i> PETS & CIA
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#servicos">Diferenciais</a></li>
+                <li><a href="#sobre">História</a></li>
+                <li><a href="#local">Localização</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Padrão <span>Elite</span> de Estética Animal</h1>
+            <p>O <strong>único</strong> Pet Shop avaliado com 5 estrelas na região. Onde o carinho encontra a alta performance.</p>
+        </div>
+    </section>
+
+    <div class="promo-banner">
+        <div class="promo-container">
+            <div class="promo-text">
+                <h2>Cuidado <mark>Premium</mark><br>para seu melhor amigo</h2>
+                <p>Banho e Tosa com linha Hidra Pet Society e ambiente climatizado para o máximo conforto.</p>
+            </div>
+            <img src="https://www.pngplay.com/wp-content/uploads/12/Golden-Retriever-Transparent-Background.png" class="promo-img-side" alt="Cachorro">
+        </div>
+    </div>
+
+    <section id="servicos">
+        <h2 class="section-title">Nossa <span>Diferença</span></h2>
+        <div class="grid-container">
+            <div class="service-card">
+                <i data-lucide="award" size="48"></i>
+                <h3>Exclusivo 5 Estrelas</h3>
+                <p>Reconhecidos pela excelência técnica e pelo amor dedicado a cada pet que entra em nossa casa.</p>
+            </div>
+            <div class="service-card">
+                <i data-lucide="droplets" size="48"></i>
+                <h3>Banho Hidra</h3>
+                <p>Produtos de padrão mundial que garantem limpeza profunda e uma pelagem impecável por muito mais tempo.</p>
+            </div>
+            <div class="service-card">
+                <i data-lucide="thermometer-sun" size="48"></i>
+                <h3>Climatização Total</h3>
+                <p>Seu pet não passa calor nem estresse. Mantemos a temperatura ideal para um relaxamento completo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="about-section">
+        <div class="about-text">
+            <h2>Amor e <span>Técnica</span></h2>
+            <p>A Pets & Cia não é apenas um negócio, é um propósito. Fundada para oferecer o que há de melhor em estética animal em Curitiba, focamos em agilidade sem nunca abrir mão do cuidado.</p>
+            <p>Aqui seu pet tem acesso a uma farmácia veterinária completa e acessórios de primeira linha, tudo em um só lugar.</p>
+        </div>
+        <div style="flex: 1;">
+            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=1000" style="width: 100%; border-radius: 40px; border: 1px solid var(--secondary); box-shadow: 0 20px 40px rgba(0,0,0,0.5);" alt="Estética">
+        </div>
+    </section>
+
+    <section id="local">
+        <h2 class="section-title">Onde <span>Estamos</span></h2>
+        <div style="padding: 0 8% 100px;">
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.812345678!2d-49.3385!3d-25.4422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce3d28456789%3A0x123456789!2sR.%20Nelson%20Ferreira%20da%20Luz%2C%20497!5e0!3m2!1spt-BR!2sbr!4v1710000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3 style="color:var(--secondary); margin-bottom:20px;">PETS & CIA</h3>
+                <p>O centro de estética animal mais premiado da região Campo Comprido.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px; color: var(--secondary);">Endereço</h4>
+                <p>R. Nelson Ferreira da Luz, 497 - Lj 12</p>
+                <p>Curitiba - PR</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px; color: var(--secondary);">Social</h4>
+                <p>Instagram: @petseciacwb</p>
+                <p>WhatsApp: (41) 98502-4735</p>
+            </div>
+        </div>
+        <div style="text-align: center; opacity: 0.5; font-size: 12px; border-top: 1px solid #222; padding-top: 30px;">
+            © 2025 Pets & Cia Elite. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5541985024735" class="whatsapp-float" target="_blank">
+        <i data-lucide="message-circle"></i>
+        AGENDAR AGORA
+    </a>
+
+    <script>
+        lucide.createIcons();
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.style.background = window.scrollY > 50 ? 'rgba(0, 8, 20, 0.98)' : 'rgba(0, 8, 20, 0.85)';
+            navbar.style.padding = window.scrollY > 50 ? '10px 8%' : '15px 8%';
+        });
+    </script>
+</body>
+</html>
